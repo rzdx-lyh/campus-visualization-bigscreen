@@ -1,0 +1,124 @@
+/* 清除浏览器为所有元素设置的默认内外边距。 */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* 默认字号；下面会按照屏幕宽度继续调整。 */
+html {
+  font-size: 16px;
+}
+
+/* Vue 应用挂载节点。 */
+#app {
+  /* 设置为白色文字和深色底，作为大屏的兜底颜色。 */
+  color: #fff;
+  background-color: #03050c;
+}
+
+/* 通用横向布局类。 */
+.flex {
+  display: flex;
+}
+
+/* 通用占满宽度类。 */
+.width100 {
+  width: 100%;
+}
+
+/* 院部、班级和学校概况页面共用的 DataV 内容容器。 */
+.theme-panel {
+  /* 作为标题和内部元素的定位基准。 */
+  position: relative;
+  /* 防止内部列表溢出时盖住相邻面板。 */
+  overflow: hidden;
+  /* 统一采用前两个大屏的浅蓝文字颜色。 */
+  color: #c7dbfc;
+  /* 让宽度和高度计算包含 DataV 边框盒的间距。 */
+  box-sizing: border-box;
+}
+
+/* DataV 边框组件会在插槽外增加这一层，需要把高度和 flex 布局继续传递进去。 */
+.theme-panel > .border-box-content {
+  /* 面板内容纵向排列，标题在上、滚动区域在下。 */
+  display: flex;
+  flex-direction: column;
+  /* 完全使用外层已经计算好的高度，而不是按内容继续撑大。 */
+  height: 100%;
+  min-height: 0;
+  /* 让内部元素计算宽高时包含 padding。 */
+  box-sizing: border-box;
+}
+
+/* 面板标题区统一使用相同的左右布局。 */
+.screen-panel__head {
+  /* 标题和右侧标签横向排列。 */
+  display: flex;
+  /* 标题区不能被下面的滚动内容压缩。 */
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+/* 标题上方的小字说明当前数据区域。 */
+.screen-panel__eyebrow {
+  /* 保持紧凑，不抢占主标题的视觉位置。 */
+  margin-bottom: 0.18rem;
+  color: #6fa8c9;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+
+/* 中文主标题沿用学生、教师大屏的浅蓝色和粗细。 */
+.screen-panel__title {
+  color: #c7dbfc;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* 标题右侧的状态不再使用独立胶囊，只保留 DataV 风格的亮色文字。 */
+.screen-panel__tag {
+  /* 不换行，并让状态与中文标题保持在同一水平线上。 */
+  flex: 0 0 auto;
+  padding-left: 0.55rem;
+  color: #0ab2f7;
+  font-size: 0.64rem;
+  line-height: 1;
+  border-left: 1px solid rgba(10, 178, 247, 0.38);
+}
+
+/* 自定义区域内的滚动条保持细窄，避免打断整体视觉。 */
+.screen-scroll {
+  scrollbar-color: rgba(92, 174, 230, 0.35) transparent;
+  scrollbar-width: thin;
+}
+
+/* 超大屏使用稍大的基准字号。 */
+@media screen and (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* 常见 1600px 大屏保持 1rem = 16px。 */
+@media screen and (min-width: 1600px) and (max-width: 1919px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* 笔记本或较小屏幕上缩小整体尺寸。 */
+@media screen and (min-width: 1200px) and (max-width: 1599px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* 更窄的窗口继续缩小，尽量保持页面不溢出。 */
+@media screen and (max-width: 1199px) {
+  html {
+    font-size: 12px;
+  }
+}

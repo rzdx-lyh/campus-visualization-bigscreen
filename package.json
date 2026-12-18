@@ -1,0 +1,60 @@
+{
+  "name": "bigscreen-vue3",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "智慧校园数据可视化大屏",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:run": "electron .",
+    "electron:build": "pnpm build && electron-builder --win portable && node scripts/copy-electron-exe.cjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@kjgl77/datav-vue3": "^1.7.4",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "dayjs": "^1.11.19",
+    "echarts": "^6.0.0",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "prettier": "^3.10.3",
+    "screenfull": "^6.0.2",
+    "vite": "^7.1.11",
+    "vite-plugin-vue-devtools": "^8.0.3",
+    "vue": "^3.5.22",
+    "vue-router": "^4.6.3"
+  },
+  "build": {
+    "appId": "com.smartcampus.bigscreen",
+    "productName": "智慧校园数据可视化大屏",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "executableName": "SmartCampusBigScreen",
+      "artifactName": "SmartCampusBigScreen.${ext}"
+    }
+  }
+}
